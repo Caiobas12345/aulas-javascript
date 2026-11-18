@@ -9,49 +9,79 @@
         :root {
             --cor-sangue: #8b0000;
             --cor-zumbi: #2e8b57;
+            --cor-fundo-base: #1a1a1a;
+            --cor-texto-base: #e0e0e0;
+            --cor-superficie: #222222;
+            --cor-card: #2a2a2a;
+            --espaco-p: 8px;
+            --espaco-m: 16px;
+            --espaco-g: 32px;
+            --borda-suave: 8px;
+            --borda-arredondada: 50px;
+            --fonte-principal: 'Arial', sans-serif;
+            --sombra-padrao: 0 4px 8px rgba(0, 0, 0, 0.5);
+            --transicao-rapida: 0.3s ease;
         }
 
-           body {
-                background-color: #1a1a1a;
-            color: #e0e0e0;
-            font-family: sans-serif;
+        [data-theme="light"] {
+            --cor-fundo-base: #f4f4f4;
+            --cor-texto-base: #1a1a1a;
+            --cor-superficie: #ffffff;
+            --cor-card: #e8e8e8;
+        }
+
+        body {
+            background-color: var(--cor-fundo-base);
+            color: var(--cor-texto-base);
+            font-family: var(--fonte-principal);
             line-height: 1.6;
+            margin: 0;
+            transition: background-color var(--transicao-rapida), color var(--transicao-rapida);
+        }
+
+        header {
+            background-color: #000000;
+            padding: var(--espaco-g);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            color: var(--cor-sangue);
+            gap: var(--espaco-m);
         }
 
         h1 {
             color: darkred;
             text-align: center;
-        }
-
-        header {
-            background-color: #000000;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--cor-sangue);
+            font-size: calc(1.5rem + 1vw);
+            margin: 0;
         }
 
         nav ul {
             display: flex;
-            gap: 25px;
+            flex-direction: column;
+            gap: var(--espaco-p);
             list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-         nav a {
+        nav a {
             text-decoration: none;
             color: #ffffff;
             font-weight: bold;
             text-transform: uppercase;
-            transition: color 0.3s ease;
-        } 
+            transition: color var(--transicao-rapida);
+        }
 
-         nav a:hover {
+        nav a:hover {
             color: var(--cor-zumbi);
-        } 
+        }
 
         main {
             max-width: 1000px;
+            width: calc(100% - var(--espaco-g) * 2);
             margin: 40px auto;
             padding: 0 20px;
         }
@@ -64,18 +94,16 @@
             text-align: center;
         }
 
-         img {
+        img {
             max-width: 100%;
-            width:100%;
+            width: 100%;
             height: auto;
             border-radius: 12px;
             filter: grayscale(80%) sepia(80%);
             transition: filter 0.5s ease;
-        
-        } 
+        }
 
         img:hover {
-            
             filter: none;
         }
 
@@ -87,25 +115,6 @@
             justify-content: center;
             gap: 40px;
         }
-        #beneficios ol {
-    padding-left: 35px;
-    flex-direction: column;
-}
-
-
-#beneficios li {
-    background-color: var(--cor-card);
-    padding: 12px 18px;
-    margin-bottom: 12px;
-    border-left: 4px solid var(--cor-zumbi);
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-}
-
-
-#beneficios li:hover {
-    background-color: #333333;
-}
 
         ol {
             padding-left: 20px;
@@ -114,16 +123,32 @@
             text-align: left;
         }
 
+        #beneficios li {
+            background-color: var(--cor-card);
+            color: var(--cor-texto-base);
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--cor-zumbi);
+            border-radius: 5px;
+            transition: background-color var(--transicao-rapida);
+        }
+
+        #beneficios li:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
         strong {
             color: var(--cor-sangue);
         }
 
         aside {
-            background-color: #222222;
+            background-color: var(--cor-superficie);
             padding: 20px;
-            border-radius: 8px;
+            border-radius: var(--borda-suave);
             border: 1px dashed var(--cor-zumbi);
             margin-bottom: 40px;
+            box-shadow: var(--sombra-padrao);
         }
 
         blockquote {
@@ -131,7 +156,7 @@
             font-style: italic;
             border-left: 5px solid var(--cor-zumbi);
             padding-left: 20px;
-            color: green;
+            color: var(--cor-zumbi);
             margin: 20px auto;
             max-width: 600px;
             text-align: left;
@@ -141,7 +166,6 @@
             display: block;
             text-align: right;
             color: darkred;
-            overflow-x: auto;
         }
 
         table {
@@ -165,10 +189,12 @@
             border: 2px solid var(--cor-zumbi);
             padding: 25px;
             border-radius: 8px;
+            text-align: left;
         }
 
-        button {
-            background-color: var(--cor-zumbi);
+        button, .botao-match {
+            --cor-botao: var(--cor-zumbi);
+            background-color: var(--cor-botao);
             color: white;
             padding: 15px 30px;
             border: none;
@@ -176,11 +202,17 @@
             width: 100%;
             font-weight: bold;
             border-radius: 4px;
-            transition: background-color 0.2s ease;
+            transition: background-color var(--transicao-rapida);
         }
 
-        button:hover {
-            background-color: var(--cor-sangue);
+        button:hover, .botao-match:hover {
+            --cor-botao: var(--cor-sangue);
+            background-color: var(--cor-botao);
+        }
+
+        #btn-tema, #fechar-alerta {
+            width: auto;
+            padding: 8px 16px;
         }
 
         input[type="text"],
@@ -205,9 +237,8 @@
 
         label {
             display: block;
-            margin-bottom: 5px;
             font-weight: bold;
-            padding: 15px;
+            padding: 8px 15px;
             margin-bottom: 10px;
             border-left: 4px solid var(--cor-sangue);
         }
@@ -220,7 +251,7 @@
 
         p {
             margin-top: 15px;
-            color: #bbb;
+            color: var(--cor-texto-base);
         }
 
         footer {
@@ -250,249 +281,102 @@
             width: auto;
         }
 
+        .cartao-zumbi {
+            box-shadow: var(--sombra-padrao);
+            transition: all var(--transicao-rapida);
+        }
+
+        .cartao-zumbi:hover {
+            box-shadow: 0 8px calc(var(--espaco-m) * 1.5) rgba(0, 0, 0, 0.7);
+            transform: translateY(-5px);
+        }
+
+        .destaque-infectado {
+            border: 2px solid var(--cor-sangue);
+            transform: scale(1.02);
+        }
+
+        #ResultadoQuimica {
+            margin-top: var(--espaco-m);
+            padding: var(--espaco-m);
+            border: 1px solid var(--cor-zumbi);
+        }
+
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
-
-            nav ul {
-                padding: 0;
-                flex-direction: column;
-                gap:var(--espaco-p);
-            }
-
             .dieta-opcao {
                 display: flex;
                 margin-bottom: 10px;
             }
         }
-        :root{
-      --cor-fundo-base:#1a1a1a;
-      --cor-texto-base: #e0e0e0;
-      --cor-superficie: #222222;
-      --espaco-p: 8px;
-      --espaco-m: 16px;
-      --espaco-g: 32px;
-      --borda-suave: 8px;
-      --borda-arredondada: 50px;
-      --fonte-principal: 'Arial', sans serif;
-        }
-        body{
-       background-color: var(--cor-fundo-base);
-       color: var(--cor-texto-base);
-       font-family: var(--fonte-principal);
-        }
-        header{
-        padding: var(--espaço-m);
-     padding:var(--espaco-g);
-     flex-direction: column;
-     text-align: center;
-        }
-        aside{
-       background-color: var(--cor-superficie);
-       border-radius: var(--borda-suave);
-    
-        }
-        botao-match{
-       --cor-botao: var(--cor-zumbi);
-       background-color: var(--cor-botao);
-        }
-        main{
-       max-width:1000px;
-       width:calc(100% var(--espaco-g)*2);
-      max-width: 1000px
 
-        }
-        h1{
-            font-size: calc(1.5rem + 1vw);
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+            }
 
+            nav ul {
+                flex-direction: row;
+                gap: 25px;
+            }
         }
-        botao-match-hover{
-        --cor-botao:var(--cor-sangue);
-
-        }
-        :root{
-            --sombra-padrao: 0 4px 8px rgba(0,0,0,0.5);
-        box-shadow: var(--sombra-padrao);
-        --transicao-rapida: 0.3s ease;
-        transition: all var(--transicao-rapida);
-
-        }
-        cartao-zumbi-hover{
-       box-shadow: 0 8px calc(var(--espaço-m)*1.5) rgba(0,0,0,0.7);
-       transform: translate(-5px);
-        }
-        @media(max-width: 768px){
-    
-        }
-        @media(min-width: 768px){
-        header{
-
-            flex-direction: row;
-    
-        }
-        ul{
-            flex-direction: row;
-            gap: var(--espaco-p);
-
-        }
-        #beneficios{
-     flex-direction: row;
-
-        }
+        #resultado-quimica {
+    border: 2px solid var(--cor-zumbi);
+    padding: var(--espaco-m);
+}
 
 
 
         }
-
-
     </style>
 </head>
 
 <body>
 
     <header>
+        <div id="barra-alerta"></div>
+        <button id="fechar-alerta">X</button>
         <h1>The Walking Date</h1>
-        <p><em>Encontre seu verdadeiro amor zumbi</em></p>
-
         <nav>
             <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="#Benefícios">Benefícios</a></li>
-                <li><a href="#Cadastro">Cadastro</a></li>
+                <li><a href="#boas-vindas">Início</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#cadastro">Cadastro</a></li>
             </ul>
         </nav>
+        <button id="btn-tema">Tema sobrevivência</button>
     </header>
 
     <main>
-
-        <section id="Boas-vindas">
-            <h2>Zumbis</h2>
-
-            <figure>
-                <img src="imagem.jpg" alt="Imagem de destaque de um casal zumbi">
-                <figcaption>Amor verdadeiro</figcaption>
+        <section id="boas-vindas">
+            <h2>Bem-vindo ao Apocalipse Amoroso</h2>
+            <p>Encontre alguém para compartilhar sua última lata de feijão.</p>
+            <figure class="cartao-zumbi">
+                <img src="https://placehold.co" alt="Casal de zumbis apaixonados caminhando ao pôr do sol">
+                <figcaption>Amor além da cova</figcaption>
             </figure>
-        </section>
-
-        <section id="Benefícios">
-            <h2>Benefícios de namorar um zumbi</h2>
-            <p>Descubra as vantagens de encontrar seu amor!</p>
-
-            <ol>
-                <li id="Carnívoros">Amor eterno e verdadeiro</li>
-                <li>Companhia para o cemitério</li>
-                <li>Encontros com <strong>zumbis carnívoros</strong>.</li>
-            </ol>
         </section>
 
         <aside>
-            <h3>Dica do cupido zumbi</h3>
-            <p>Cuidado com encontros com pessoas armadas</p>
+            <blockquote>
+                "Achei o amor da minha pós-vida aqui!"
+                <cite>- <strong>Zezinho da foice</strong> Sobrevivente Nível 5</cite>
+            </blockquote>
         </aside>
 
-        <section id="depoimentos">
-            <h2>Depoimentos</h2>
-
-            <article>
-                <blockquote>
-                    "Encontrei meu amor verdadeiro"
-                    <cite>Zumbis apaixonados</cite>
-                </blockquote>
-            </article>
+        <section>
+            <h2>Vantagens Exclusivas</h2>
+            <ol id="beneficios">
+                <li>Abrigos verificados contra radiação</li>
+                <li>Chat via código Morse</li>
+            </ol>
         </section>
 
-        <section id="vampiros">
-            <h2>Área Vip: Vampiros Apaixonados também amam</h2>
-
-            <figure>
-                <img src="imagem.jpg" alt="Casal de vampiros em estilo gótico">
-                <figcaption>O amor atravessa séculos e a imortalidade</figcaption>
-            </figure>
-        </section>
-
-        <section id="faq">
-            <h2>Perguntas Frequentes</h2>
-
-            <details>
-                <summary>Zumbis com só um olho podem participar?</summary>
-                <p>Sim, todos os zumbis são aceitos.</p>
-            </details>
-        </section>
-
-        <section id="planos">
-            <h2>Planos de assinatura</h2>
-
-            <table>
-                <caption>Planos de assinatura</caption>
-
-                <thead>
-                    <tr>
-                        <th>Plano</th>
-                        <th>Benefícios</th>
-                        <th>Preço em cérebros</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Básico</td>
-                        <td>Perfil de namoro</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <td>Premium</td>
-                        <td>Mensagem ilimitada</td>
-                        <td>25</td>
-                    </tr>
-
-                    <tr>
-                        <td>Apocalipse</td>
-                        <td>Todos os benefícios</td>
-                        <td>50</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="Cadastro">
-            <h2>Cadastro</h2>
-
-            <form action="#" method="POST">
+        <section id="cadastro">
+            <h2>Encontre seu par</h2>
+            <form>
                 <fieldset>
-                    <legend>Seus dados mortais</legend>
+                    <legend>Ficha do Sobrevivente</legend>
+                    <label for="nome">Codinome:</label>
+                    <input type="text" id="nome" name="nome">
 
-                    <label for="nome">Nome do zumbi / criatura:</label>
-                    <input type="text" id="nome" name="nome" required>
-
-                    <label for="Email">E-mail para contato:</label>
-                    <input type="email" id="Email" name="email" required>
-
-                    <p style="text-align: left; font-weight: bold; color: var(--cor-zumbi);">
-                        Qual é sua dieta?
-                    </p>
-
-                    <div class="dieta-container">
-                        <label class="dieta-opcao">
-                            <input type="radio" id="miolos" name="dieta" value="miolos">
-                            Miolos
-                        </label>
-
-                        <label class="dieta-opcao">
-                            <input type="radio" id="musculos" name="dieta" value="musculos">
-                            Músculos
-                            
-                        </label>
-                    </div>
-                    <button type="submit">Encontrar meu match</button>
-                </fieldset>
-            </form>
-        </section>
-
-    </main>
-
-</body>
-</html>
+                    <label for="email">Rádio / E-mail:</label>
