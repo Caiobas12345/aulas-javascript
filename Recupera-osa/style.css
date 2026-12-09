@@ -1,0 +1,91 @@
+/* Cores do site: preto, amarelo e creme */
+:root {
+  --preto: #0e0d0b;
+  --amarelo: #f5b800;
+  --creme: #f6f2ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--creme);
+  color: var(--preto);
+}
+
+/* Menu de cima */
+.topo {
+  background: var(--preto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 20px;
+}
+.logo-pequena { width: 56px; height: 56px; }
+.topo nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.topo button {
+  background: none;
+  border: 2px solid transparent;
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.topo button.ativo { border-bottom-color: var(--amarelo); color: var(--amarelo); }
+
+/* Telas: só a que tem a classe "ativa" aparece */
+.tela { display: none; max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+.tela.ativa { display: block; }
+
+/* Tela de início */
+#inicio { text-align: center; }
+.logo-grande { width: 220px; max-width: 70%; }
+h1 { font-size: 28px; }
+
+/* Botões */
+.botao {
+  background: var(--amarelo);
+  color: var(--preto);
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+}
+.botao.claro { background: #fff; border: 2px solid var(--preto); }
+
+/* Cardápio */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.produto {
+  background: #fff;
+  border: 2px solid var(--preto);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.produto h3 { margin: 0; }
+.produto p { margin: 0; color: #555; font-size: 14px; }
+.preco { font-weight: bold; font-size: 18px; }
+
+/* Carrinho */
+#lista-carrinho { list-style: none; padding: 0; }
+#lista-carrinho li {
+  background: #fff;
+  border: 2px solid var(--preto);
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.total { font-size: 20px; }
